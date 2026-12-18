@@ -1,0 +1,29 @@
+{
+  "dryingIndex": {
+    "displayEndOfSeasonMessage": false,
+    "displayOrder": 2,
+    "dryingState": [
+      { "state": "green", "text": "Morning: 4 - 6 hrs" },
+      { "state": "green", "text": "Afternoon: 1 - 3 hrs" }
+    ]
+  },
+  "name": "integrations",
+  "title": "Allergens, Laundry & UV",
+  "uv": {
+    "displayEndOfSeasonMessage": false,
+    "displayOrder": 3,
+    "sunProtection": {
+      "icon": "uv-risk",
+      "status": "status-good",
+      "uvAlertLevel": "Moderate",
+      "uvEndTime": "undefined undefined",
+      "uvHasAlert": true,
+      "uvMessage": ["Protect if outside for extended periods. Even on cloudy days"],
+      "uvProvider": "Data provided by",
+      "uvProviderURL": "https://www.niwa.co.nz/our-services/online-services/uv-ozone",
+      "uvStartTime": "undefined undefined",
+      "uvTitle": "UV RISK"
+    },
+    "tagline": ""
+  }
+}

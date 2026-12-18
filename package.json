@@ -1,0 +1,301 @@
+{
+    "name": "metservice-weather",
+    "author": "Jared Sanson",
+    "version": "1.0.0",
+    "scripts": {
+        "build:js": "node scripts/build-plugin.cjs",
+        "build:pebble": "pebble build",
+        "build": "npm run build:js && npm run build:pebble",
+        "pretest": "node scripts/build-plugin.cjs",
+        "test": "node --test test/*.test.cjs"
+    },
+    "pebble": {
+        "displayName": "MetService NZ Weather",
+        "uuid": "7adf36f9-8102-4d36-9f2c-5502b30a00a2",
+        "sdkVersion": "3",
+        "projectType": "plugin",
+        "usesPermissions": [
+            {
+                "name": "Location",
+                "reason": "To get the weather for your weather locations, including where you are",
+                "required": true
+            },
+            {
+                "name": "Internet",
+                "parameters": {
+                    "domains": [
+                        "www.metservice.com"
+                    ]
+                },
+                "reason": "To get the forecast from MetService New Zealand",
+                "required": true
+            },
+            {
+                "name": "Timeline",
+                "reason": "To add weather warnings to your timeline",
+                "required": false
+            },
+            {
+                "name": "ShowNotifications",
+                "reason": "To show weather warnings",
+                "required": false
+            }
+        ],
+        "plugin": {
+            "description": "Weather from MetService New Zealand.",
+            "script": "dist/plugin/index.js",
+            "sources": [
+                {
+                    "category": "weather",
+                    "items": [
+                        "location"
+                    ],
+                    "callerPermissions": [
+                        "Location"
+                    ],
+                    "suggestedRefreshIntervalSec": 1800,
+                    "properties": {
+                        "name": [
+                            "shortText"
+                        ],
+                        "temperature": [
+                            "shortText",
+                            "longText",
+                            "numericValue"
+                        ],
+                        "feels_like": [
+                            "shortText",
+                            "longText",
+                            "numericValue"
+                        ],
+                        "high": [
+                            "shortText",
+                            "longText",
+                            "numericValue"
+                        ],
+                        "low": [
+                            "shortText",
+                            "longText",
+                            "numericValue"
+                        ],
+                        "condition": [
+                            "shortText",
+                            "longText",
+                            "icon",
+                            "image"
+                        ],
+                        "condition_code": [
+                            "longText"
+                        ],
+                        "uv_index": [
+                            "numericValue",
+                            "shortText",
+                            "longText"
+                        ],
+                        "precipitation": [
+                            "numericValue",
+                            "shortText"
+                        ],
+                        "humidity": [
+                            "numericValue",
+                            "shortText"
+                        ],
+                        "wind_speed": [
+                            "numericValue",
+                            "shortText"
+                        ],
+                        "wind_direction": [
+                            "numericValue"
+                        ],
+                        "utc_offset": [
+                            "numericValue"
+                        ],
+                        "sunrise": [
+                            "timestamp"
+                        ],
+                        "sunset": [
+                            "timestamp"
+                        ],
+                        "hourly_temperature": [
+                            "series.numericValue",
+                            "series.shortText"
+                        ],
+                        "hourly_condition": [
+                            "series.shortText",
+                            "series.longText",
+                            "series.icon",
+                            "series.image"
+                        ],
+                        "hourly_condition_code": [
+                            "series.longText"
+                        ],
+                        "hourly_precipitation": [
+                            "series.numericValue",
+                            "series.shortText"
+                        ],
+                        "hourly_precipitation_amount": [
+                            "series.numericValue",
+                            "series.shortText"
+                        ],
+                        "daily_high": [
+                            "series.numericValue",
+                            "series.shortText"
+                        ],
+                        "daily_low": [
+                            "series.numericValue",
+                            "series.shortText"
+                        ],
+                        "daily_condition": [
+                            "series.shortText",
+                            "series.longText",
+                            "series.icon",
+                            "series.image"
+                        ],
+                        "daily_condition_code": [
+                            "series.longText"
+                        ],
+                        "daily_precipitation": [
+                            "series.numericValue"
+                        ],
+                        "daily_sunrise": [
+                            "series.timestamp"
+                        ],
+                        "daily_sunset": [
+                            "series.timestamp"
+                        ],
+
+
+
+                        "warnings": [
+                            "longText"
+                        ],
+                        "warnings_summary": [
+                            "longText"
+                        ],
+                        "forecast_text": [
+                            "longText"
+                        ],
+                        "issued_at": [
+                            "timestamp"
+                        ],
+                        "tomorrow_condition": [
+                            "shortText",
+                            "longText"
+                        ],
+                        "tomorrow_description": [
+                            "longText"
+                        ],
+                        "tomorrow_high": [
+                            "shortText",
+                            "longText",
+                            "numericValue"
+                        ],
+                        "tomorrow_low": [
+                            "shortText",
+                            "longText",
+                            "numericValue"
+                        ],
+                        "breakdown_morning": [
+                            "shortText",
+                            "longText"
+                        ],
+                        "breakdown_afternoon": [
+                            "shortText",
+                            "longText"
+                        ],
+                        "breakdown_evening": [
+                            "shortText",
+                            "longText"
+                        ],
+                        "breakdown_overnight": [
+                            "shortText",
+                            "longText"
+                        ],
+                        "daily_conditions": [
+                            "longText"
+                        ],
+                        "daily_description": [
+                            "series.longText"
+                        ],
+                        "daily_precipitation_amount": [
+                            "series.numericValue",
+                            "series.shortText"
+                        ],
+                        "daily_precipitation_probability_10mm": [
+                            "series.numericValue"
+                        ],
+                        "wind_gust": [
+                            "shortText",
+                            "longText",
+                            "numericValue"
+                        ],
+                        "wind_strength": [
+                            "shortText",
+                            "longText"
+                        ],
+                        "pressure": [
+                            "shortText",
+                            "longText",
+                            "numericValue"
+                        ],
+                        "pressure_trend": [
+                            "shortText",
+                            "longText"
+                        ],
+                        "rainfall": [
+                            "shortText",
+                            "longText",
+                            "numericValue"
+                        ],
+                        "rain_next_24_hours": [
+                            "shortText",
+                            "longText",
+                            "numericValue"
+                        ],
+                        "next_rain_at": [
+                            "timestamp"
+                        ],
+                        "uv_risk": [
+                            "shortText",
+                            "longText"
+                        ],
+                        "uv_message": [
+                            "longText"
+                        ],
+                        "pollen": [
+                            "shortText",
+                            "longText"
+                        ],
+                        "fire_season": [
+                            "shortText",
+                            "longText"
+                        ],
+                        "fire_danger": [
+                            "shortText",
+                            "longText"
+                        ],
+                        "drying": [
+                            "shortText",
+                            "longText"
+                        ],
+                        "moonrise": [
+                            "timestamp",
+                            "longText"
+                        ],
+                        "moonset": [
+                            "timestamp",
+                            "longText"
+                        ],
+                        "moon_phase": [
+                            "shortText",
+                            "longText"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "devDependencies": {
+        "esbuild": "^0.28.2"
+    }
+}
